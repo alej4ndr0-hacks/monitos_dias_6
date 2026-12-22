@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buenos días desde el Amazonas</title>
+<meta name="claude:search" content="Una animación romántica en el río Amazonas del Perú: la noche con luna y luciérnagas se vuelve amanecer, salta un delfín rosado entre burbujas y se abre una carta de amor con música.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#04140f;color:#fff6ea;font-family:'Cormorant Garamond',Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+h1,h2,h3,.sign{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.15}
+.layer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:16px;transition:opacity 1.5s,visibility 1.5s}
+.off{opacity:0;visibility:hidden}
+#intro{z-index:20;background:linear-gradient(#020a12ee,#020a1288 50%,#020a1200);padding-top:9vh;pointer-events:auto;text-shadow:0 2px 12px #000}
+h1{font-size:clamp(52px,12vw,96px);color:#ffd9b8}
+p{font-size:20px;font-style:italic}
+button{font:600 19px 'Cormorant Garamond',serif;cursor:pointer;color:inherit}
+#go{margin-top:24px;padding:14px 34px;border-radius:40px;border:1px solid #ffc7a0;background:#c2331f;animation:pu 2.2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 #ff8a5c99}100%{box-shadow:0 0 0 18px #ff8a5c00}}
+#hi{padding-top:6vh;z-index:5;text-shadow:0 2px 4px #401008,0 0 30px #ff7a45}
+h2{font-size:clamp(42px,10vw,92px)}
+#bird{position:fixed;left:6vw;bottom:27vh;width:min(62vw,44vh,400px);z-index:4;opacity:0;filter:drop-shadow(0 8px 10px #0006);animation:leap 7s ease-in-out infinite}
+@keyframes leap{0%,58%{opacity:0;transform:translate(-6vw,60px) rotate(-55deg)}60%{opacity:1}74%{opacity:1;transform:translate(8vw,-50px) rotate(-5deg)}88%{opacity:1;transform:translate(22vw,50px) rotate(45deg)}92%,100%{opacity:0;transform:translate(24vw,80px) rotate(55deg)}}
+#env{position:fixed;z-index:8;bottom:7vh;left:50%;translate:-50%;width:min(290px,70vw);height:min(180px,44vw);border:0;border-radius:8px;background:linear-gradient(160deg,#fbeedb,#e8c79c);box-shadow:0 18px 40px #0008;transition:opacity 1.5s,visibility 1.5s;animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-9px)}}
+#env i{position:absolute;inset:0 0 40%;background:#dcb485;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env b{position:absolute;left:50%;top:60%;translate:-50% -50%;width:52px;height:52px;line-height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e05560,#8e1420);font-size:24px}
+#env span{position:absolute;left:0;right:0;bottom:12px;color:#7a2a1c;font-style:italic}
+#wrap{z-index:15;justify-content:center;background:#10060488;pointer-events:auto}
+#card{position:relative;width:min(600px,94vw);max-height:92vh;overflow-y:auto;padding:36px 24px;border-radius:10px;color:#46251a;background:radial-gradient(circle at 50% 0,#fffaf0,#f6e2c4);box-shadow:0 30px 70px #000a,inset 0 0 0 8px #fff5,inset 0 0 0 10px #c4874a}
+h3{font-size:clamp(36px,8vw,54px);color:#a0222c;margin-bottom:12px}
+#poem p{font-size:clamp(18px,4.4vw,22px);line-height:1.5;opacity:0;filter:blur(4px);transition:1.5s}
+#poem p.on{opacity:1;filter:none}
+#poem .gap{margin-top:1em}
+#poem .sign{font:400 36px 'Great Vibes',cursive;color:#a0222c;margin-top:.8em}
+#x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;background:none;color:#a0222c;font-size:28px}
+#mute{position:fixed;z-index:30;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid #fff6;background:#0005}
+@media(prefers-reduced-motion:reduce){#bird,#bird .wing,#env{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<svg id="bird" viewBox="0 0 300 200" role="img" aria-label="Delfín rosado"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f58fb0"/><stop offset=".55" stop-color="#ffb6cb"/><stop offset="1" stop-color="#ffe3ea"/></linearGradient></defs>
+<path d="M44 146C28 150 14 160 6 178C26 170 38 168 52 160ZM44 140C32 126 24 118 14 110C34 114 46 118 56 130Z" fill="#e87aa0"/>
+<path d="M40 150C70 95 130 55 190 62C226 66 246 86 262 100L294 110C294 117 288 119 280 120C262 125 245 139 205 149C150 161 90 157 40 150Z" fill="url(#pk)"/>
+<path d="M120 63C135 38 160 36 174 62Z" fill="#e87aa0"/><path d="M178 128C168 158 152 172 132 178C142 160 152 146 168 126Z" fill="#e8749a"/>
+<path d="M70 118C110 84 170 76 232 98" stroke="#fff" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M262 109Q277 118 292 114" stroke="#b5456b" stroke-width="2.5" fill="none"/><circle cx="246" cy="97" r="4.5" fill="#2a1118"/><circle cx="244.5" cy="95.5" r="1.5" fill="#fff"/>
+<g fill="#cfeaff" opacity=".85"><circle cx="30" cy="100" r="3"/><circle cx="60" cy="70" r="2.5"/><circle cx="20" cy="85" r="2"/><circle cx="90" cy="150" r="3"/><circle cx="150" cy="172" r="2.5"/><circle cx="110" cy="176" r="2"/></g></svg>
+<div class="layer off" id="hi"><h2>Buenos días desde el Amazonas,<br>mi amorcito Thalia</h2></div>
+<button id="env" class="off"><i></i><b>♥</b><span>Ábreme, mi amor</span></button>
+<div class="layer off" id="wrap"><div id="card"><button id="x" aria-label="Cerrar">×</button><h3>Para Thalia,<br>mi lirio del Amazonas</h3><div id="poem"></div></div></div>
+<div class="layer" id="intro"><h1>Para Thalia</h1><p>Una noche en el Amazonas que se convierte en amanecer, solo para ti</p><button id="go">Toca para comenzar ♥</button></div>
+<button id="mute" aria-label="Silenciar">♪</button>
+<audio id="a1" loop src="burbujas_amor.mp3"></audio><audio id="a2" loop src="amar_querer.mp3"></audio>
+<script>
+const POEM=`Mi amor, esta noche el Amazonas
+se vistió de luna y de silencio,
+y yo, sentado a la orilla del tiempo,
+solo pensaba en ti, como siempre.
+
+Este gran río nace en mi Arequipa,
+en un hilito de agua entre las nubes,
+y recorre media Sudamérica
+buscando el mar, como yo te busqué a ti.
+
+Dicen que el bufeo, el delfín rosado,
+de noche se vuelve un hombre encantador;
+yo no tengo ningún hechizo, mi vida,
+solo un corazón que te eligió.
+
+Las burbujas suben desde el fondo del río
+como suben mis ganas de abrazarte:
+sin hacer ruido, sin pedir permiso,
+hasta tocar la luz de tu mirada.
+
+Y mira cómo amanece, mi cielo:
+el agua se pinta de oro y de rosa,
+igual que se pinta mi vida entera
+cada mañana que despierto pensando en ti.
+
+Eres mi lirio sobre el agua,
+tranquila, hermosa, imposible de olvidar;
+contigo aprendí que amar y querer
+también se escriben juntos, sin separar.
+
+No sé cuánto dura un río, mi amor,
+pero sé que no le teme al camino;
+yo tampoco, si camino a tu lado,
+aunque haya tormenta o remolino.
+
+Así que acepta esta carta con burbujas,
+este amanecer que es todo para ti:
+te amo más que al río, más que a la luna,
+más que a todo lo hermoso que vi.`;
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),a1=$('a1'),a2=$('a2');
+let W,H,t0=0,cur=a1,timer,party=0;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();onresize=size;
+const R=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
+const mix=(a,b,p)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*p|0)})`;
+const dot=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+function grad(y0,y1,...s){const g=x.createLinearGradient(0,y0,0,y1);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));return g}
+function hill(y,amp,col,k){const f=X=>y+Math.sin(X/W*6+k)*amp+Math.sin(X/W*17+k*3)*amp*.4;
+ x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let X=0;X<=W+10;X+=10)x.lineTo(X,f(X));x.lineTo(W,H);x.fill();
+ for(let X=0,i=0;X<W+20;X+=13,i++)dot(X,f(X)+4,7+R(i+k*99)*13,col)}
+function mist(y,a,t){for(let i=0;i<5;i++){const X=(R(i+y)*W+t*(8+i*3))%(W*1.6)-W*.3,g=x.createRadialGradient(0,0,0,0,0,W*.3);g.addColorStop(0,`rgba(255,235,225,${a})`);g.addColorStop(1,'#ffebe100');x.save();x.translate(X,y);x.scale(1,.18);dot(0,0,W*.3,g);x.restore()}}
+function leaf(X,Y,L,a,col){x.save();x.translate(X,Y);x.rotate(a);x.fillStyle=col;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(L*.5,-L*.28,L,0);x.quadraticCurveTo(L*.5,L*.28,0,0);x.fill();x.strokeStyle='#ffffff22';x.beginPath();x.moveTo(0,0);x.lineTo(L*.9,0);x.stroke();x.restore()}
+function wings(X,Y,s,col,f){x.fillStyle=col;for(const d of[-1,1]){x.beginPath();x.ellipse(X+d*s*f*.8,Y,s*f,s*.65,d*.6,0,7);x.fill()}}
+function heart(X,Y,s,col){x.fillStyle=col;x.beginPath();x.moveTo(X,Y+s);x.bezierCurveTo(X-s*2,Y-s*.3,X-s*.6,Y-s*1.5,X,Y-s*.4);x.bezierCurveTo(X+s*.6,Y-s*1.5,X+s*2,Y-s*.3,X,Y+s);x.fill()}
+function palm(X,Y,s,col,t){x.strokeStyle=col;x.lineWidth=s*.07;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+s*.12,Y-s*.5,X+s*.05,Y-s);x.stroke();x.lineWidth=2.5;for(let k=0;k<7;k++){const a=-3+k*.52,e=Math.sin(t+k+X)*3;x.beginPath();x.moveTo(X+s*.05,Y-s);x.quadraticCurveTo(X+s*.05+Math.cos(a)*s*.3,Y-s+Math.sin(a)*s*.3-s*.12,X+s*.05+Math.cos(a)*s*.55,Y-s+Math.sin(a)*s*.55+s*.1+e);x.stroke()}}
+function frame(ms){const t=ms/1000,p=t0?Math.min(1,(t-t0)/14):0,h=H*.5,u=Math.min(W,H),n=1-p;
+ x.fillStyle=grad(0,h,mix([3,8,26],[74,128,182],p),mix([14,30,62],[240,152,132],p),mix([30,52,84],[255,216,152],p));x.fillRect(0,0,W,H);
+ for(let i=0;i<130;i++)dot(R(i)*W,R(i+300)*h*.85,R(i+7)*1.5,`rgba(255,255,255,${Math.max(0,1-p*1.3)*(.5+.5*Math.sin(t*2+i))})`);
+ const ss=t%11;if(ss<.7&&p<.5){x.strokeStyle=`rgba(255,255,255,${1-ss/.7})`;x.lineWidth=2;x.beginPath();x.moveTo(W*.8-ss*W*.5,H*.05+ss*H*.2);x.lineTo(W*.8-ss*W*.5+60,H*.05+ss*H*.2-24);x.stroke()}
+ const mx=W*.2,my=H*.15,mg=x.createRadialGradient(mx,my,0,mx,my,u*.3);mg.addColorStop(0,`rgba(220,235,255,${.5*n})`);mg.addColorStop(1,'#dcebff00');x.fillStyle=mg;x.fillRect(0,0,W,H);dot(mx,my,u*.055,`rgba(252,250,232,${Math.max(0,1-p*1.1)})`);dot(mx-u*.015,my+u*.01,u*.012,`rgba(200,205,190,${n*.5})`);
+ const sx=W*.68,sy=h+30-p*H*.2,g=x.createRadialGradient(sx,sy,0,sx,sy,H*.32);g.addColorStop(0,`rgba(255,244,200,${p})`);g.addColorStop(.15,`rgba(255,190,110,${p*.7})`);g.addColorStop(1,'#ffbe6e00');x.fillStyle=g;x.fillRect(0,0,W,H);
+ hill(h-H*.025,H*.02,mix([10,24,44],[110,120,150],p),1);mist(h,.3,t);
+ const tl=mix([4,20,18],[26,78,56],p);hill(h-H*.005,H*.015,tl,3);
+ for(let i=0;i<9;i++)palm(W*(.04+i*.115)+R(i)*30,h+H*.01,u*(.1+R(i+4)*.08),tl,t);
+ const wy=h+H*.035;x.fillStyle=grad(wy,H,mix([30,50,82],[255,196,146],p),mix([6,20,36],[70,130,130],p),mix([2,12,22],[28,96,92],p));x.fillRect(0,wy,W,H-wy);
+ for(let i=0;i<100;i++){const d=R(i+50),Y=wy+d*d*(H-wy),w=Math.max(0,Math.sin(t*2+i));x.fillStyle=`rgba(255,238,205,${(.07+.3*w)*p})`;x.fillRect(sx+(R(i)-.5)*W*(.08+d*.5),Y,6+d*40,1.5);x.fillStyle=`rgba(225,236,255,${(.1+.3*w)*n*.8})`;x.fillRect(mx+(R(i+8)-.5)*W*(.06+d*.2),Y,5+d*26,1.5)}
+ mist(wy+H*.02,.25,t+50);
+ x.save();x.translate(W*.62+Math.sin(t*.12)*45,wy+H*.07);x.rotate(Math.sin(t*1.3)*.03);x.fillStyle='#0d120f';x.beginPath();x.moveTo(-46,0);x.quadraticCurveTo(0,16,46,-3);x.lineTo(38,-7);x.lineTo(-38,-7);x.fill();x.fillRect(-4,-22,6,15);dot(-1,-26,4,'#0d120f');
+ const lg=x.createRadialGradient(34,-16,0,34,-16,50);lg.addColorStop(0,`rgba(255,190,90,${.8*n*(.8+.2*Math.sin(t*9))})`);lg.addColorStop(1,'#ffbe5a00');x.fillStyle=lg;x.fillRect(-30,-70,130,100);dot(34,-16,2.5,`rgba(255,226,150,${.4+.6*n})`);x.restore();
+ for(let i=0;i<8;i++){const X=W*(.06+.88*R(i+3)),Y=H*(.8+.16*R(i+5))+Math.sin(t*.7+i)*3,s=u*(.05+.05*R(i+9));x.fillStyle=mix([8,36,24],[36,104,58],p);x.beginPath();x.ellipse(X,Y,s*1.6,s*.5,0,0,7);x.fill();x.strokeStyle=mix([30,70,50],[110,170,90],p);x.lineWidth=2.5;x.beginPath();x.ellipse(X,Y,s*1.6,s*.5,0,.1,Math.PI-.1);x.stroke();
+  if(i%2){for(let k=0;k<6;k++){x.save();x.translate(X,Y-4);x.rotate((k-2.5)*.38);x.fillStyle=k%2?'#ffb3cc':'#ff8fb4';x.beginPath();x.ellipse(0,-s*.35,s*.16,s*.38,0,0,7);x.fill();x.restore()}dot(X,Y-6,s*.09,'#ffe08a')}}
+ const dark=mix([2,14,11],[16,66,36],p),lite=mix([4,24,17],[42,110,48],p);
+ for(let i=0;i<9;i++){const sw=Math.sin(t*.8+i)*.04;leaf(0,H,u*(.15+R(i)*.2),-1.6+i*.19+sw,i%2?dark:lite);leaf(W,H,u*(.15+R(i+9)*.2),-1.5-i*.19-sw,i%2?lite:dark);leaf(W,0,u*(.14+R(i+5)*.2),1.6+i*.19+sw,dark);leaf(0,0,u*(.08+R(i+3)*.14),i*.19+sw,dark)}
+ if(p>.45)for(let i=0;i<4;i++){const X=(t*(38+i*4)+i*70)%(W+200)-100,Y=H*(.27+i*.03)+Math.sin(t+i)*14,f=Math.sin(t*7+i)*11;x.lineWidth=5;x.strokeStyle=i%2?'#e3342f':'#1e88e5';x.beginPath();x.moveTo(X-14,Y-f);x.lineTo(X,Y);x.lineTo(X+14,Y-f);x.stroke();x.beginPath();x.moveTo(X-22,Y+4);x.lineTo(X+9,Y);x.stroke()}
+ if(p>.3)for(let i=0;i<5;i++)wings(W*R(i+60)+Math.sin(t*.6+i*2)*60,H*(.35+R(i+70)*.3)+Math.cos(t*.9+i)*30,7,'#2fb8ff',.35+Math.abs(Math.sin(t*8+i))*.65);
+ for(let i=0;i<35;i++){const X=R(i+90)*W+Math.sin(t+i)*20,Y=H*(.4+R(i+130)*.2)+Math.cos(t*.7+i)*20,a=n*Math.abs(Math.sin(t*1.5+i));dot(X,Y,6,`rgba(230,255,120,${a*.2})`);dot(X,Y,2,`rgba(250,255,180,${a})`)}
+ for(let i=0;i<50;i++){const Y=H-((t*(28+R(i+3)*45)+R(i+4)*H)%(H*.5)),X=R(i)*W+Math.sin(t*1.2+i)*12,r=3+R(i+2)*10;x.strokeStyle='rgba(255,255,255,.55)';x.fillStyle='rgba(255,255,255,.08)';x.lineWidth=1.2;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();dot(X-r*.35,Y-r*.35,r*.2,'rgba(255,255,255,.8)')}
+ if(party)for(let i=0;i<40;i++)heart(R(i+200)*W+Math.sin(t+i)*15,H-((t*(30+R(i)*50)+R(i+2)*H)%(H+30)),5+R(i+4)*7,i%2?'#ff5573cc':'#ffb3c1cc');
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const play=a=>{(a===a1?a2:a1).pause();cur=a;a.play().catch(()=>{})};
+play(a1);document.addEventListener('pointerdown',e=>{if(cur===a1&&a1.paused&&e.target.id!=='mute')play(a1)});
+$('go').onclick=()=>{play(a1);t0=performance.now()/1000;$('intro').classList.add('off');setTimeout(()=>$('hi').classList.remove('off'),5000);setTimeout(()=>$('env').classList.remove('off'),10000)};
+function add(s,cls){const e=document.createElement('p');e.textContent=s;e.className=cls||'';$('poem').append(e);return e}
+$('env').onclick=()=>{play(a2);a2.currentTime=0;$('env').classList.add('off');$('hi').classList.add('off');$('wrap').classList.remove('off');$('poem').innerHTML='';$('card').scrollTop=0;party=0;
+ const L=[];POEM.split('\n\n').forEach(v=>v.split('\n').forEach((s,i)=>L.push(add(s,i?'':'gap'))));L.push(add('Con todo mi amor, tu Alejandro ♥','sign'));
+ let n=0;clearInterval(timer);timer=setInterval(()=>{const e=L[n++];e.classList.add('on');const k=$('card'),over=e.offsetTop+e.offsetHeight+30-k.clientHeight;if(over>k.scrollTop)k.scrollTo({top:over,behavior:'smooth'});if(n===L.length){clearInterval(timer);party=1}},1600)};
+$('x').onclick=()=>{clearInterval(timer);$('wrap').classList.add('off');$('hi').classList.remove('off');$('env').classList.remove('off');play(a1)};
+$('mute').onclick=()=>{a1.muted=a2.muted=!a1.muted;$('mute').textContent=a1.muted?'✕':'♪';if(cur.paused)play(cur)};
+</script></body></html>
